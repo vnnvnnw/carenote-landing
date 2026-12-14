@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>케어노트 대기자 페이지</title>
+<meta name="claude:search" content="A bilingual (Korean and English) waitlist landing page draft for a pet health diary web app for owners of dogs and cats with chronic conditions. It shows a phone mock-up of a one-page vet visit summary, how logging works, a food label scan feature and a waitlist signup button. Warm peach and deep teal styling, like a startup pre-launch page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3ea,#1d1714);--card:light-dark(#ffffff,#2a211d);--ink:light-dark(#2b1d16,#f6ebe3);--soft:light-dark(#6d5a50,#c9b6aa);--teal:light-dark(#0e6f68,#5fd0c4);--accent:light-dark(#e2553d,#ff8a70);--line:light-dark(#ecd9cc,#3d302a);--band:light-dark(#0e6f68,#123c38);--bandink:#f4fffd}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px)}
+.logo{font:700 20px "Noto Sans KR",sans-serif;color:var(--teal)}
+.langs{display:flex;gap:6px}
+.langs button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;font:500 14px inherit;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+h1{font:400 clamp(32px,5.2vw,52px)/1.1 "Gowun Dodum","Noto Sans KR",sans-serif;margin:0 0 18px}
+.lead{font-size:17px;color:var(--soft);max-width:34em;margin:0 0 24px}
+form{display:flex;flex-wrap:wrap;gap:10px;max-width:480px}
+input[type=email]{flex:1 1 220px;min-height:48px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.cta{display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:700 16px inherit;cursor:pointer}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+#ok{font-weight:700;color:var(--teal);min-height:1.6em}
+.phone{justify-self:center;width:min(330px,100%);background:#1b1411;border-radius:38px;padding:12px;box-shadow:0 30px 60px -20px rgba(60,30,15,.45)}
+.screen{background:#fffdfb;color:#2b1d16;border-radius:28px;padding:20px 18px;font-size:13px;line-height:1.45}
+.screen h3{margin:0;font-size:16px}
+.screen .sub{color:#8a766b;margin-bottom:12px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;align-items:center;gap:8px;margin:7px 0}
+.bar{height:10px;background:#f3e6dc;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:#0e6f68;border-radius:5px}
+.bar.up i{background:#e2553d}
+.flag{margin-top:12px;padding:10px;border-radius:12px;background:#fdeee9;color:#9b2f1d}
+.food{margin-top:10px;padding:10px;border-radius:12px;background:#e8f5f3;color:#0b4d48}
+.sample{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
+h2{font:400 clamp(26px,3.6vw,38px)/1.15 "Gowun Dodum","Noto Sans KR",sans-serif;margin:0 0 22px}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.pains p{margin:0;padding:20px;background:var(--card);border-radius:18px;font-size:17px}
+.pains b{display:block;font-size:20px;margin-bottom:6px;color:var(--accent)}
+.how{background:var(--band);color:var(--bandink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px}
+.steps div{border-top:2px solid rgba(255,255,255,.35);padding-top:14px}
+.steps b{display:block;font-size:19px;margin-bottom:6px}
+.steps p{margin:0;opacity:.9}
+.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.safe ul{margin:0;padding-left:1.2em}
+.safe li{margin:6px 0}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--soft);text-align:center}
+[data-en]{display:none}
+:root[lang=en] [data-ko]{display:none}:root[lang=en] [data-en]{display:revert}
+@media(max-width:760px){.hero,.safe{grid-template-columns:minmax(0,1fr)}.phone{margin-top:8px}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo"><span data-ko>케어노트</span><span data-en>CareNote</span></span>
+  <div class="langs" role="group" aria-label="Language">
+    <button id="lang-ko" type="button" aria-pressed="true">한국어</button>
+    <button id="lang-en" type="button" aria-pressed="false">English</button>
+  </div>
+</nav>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1><span data-ko>"요즘 물은 얼마나 마셔요?"<br>이제 기억 말고 기록으로 답하세요</span><span data-en>"How much is she drinking lately?"<br>Answer with a record, not a guess</span></h1>
+    <p class="lead"><span data-ko>신장병, 당뇨, 알레르기처럼 매일 관리가 필요한 아이를 위한 건강 일기예요. 하루 30초 기록하면 병원에서 바로 보여줄 한 장 요약이 만들어져요.</span><span data-en>A health diary for dogs and cats with kidney disease, diabetes, allergies and other chronic conditions. Log for 30 seconds a day and get a one-page summary to show your vet.</span></p>
+    <a id="join" class="cta" href="https://tally.so/r/6Dd4B5" target="_blank" rel="noopener"><span data-ko>출시 알림 받기</span><span data-en>Join the waitlist</span></a>
+    <p class="note"><span data-ko>대기자에게는 무료 기록 템플릿과 출시 첫 해 50% 할인을 드려요.</span><span data-en>Waitlist members get a free tracking template and 50% off the first year.</span></p>
+  </div>
+
+  <div>
+    <div class="phone"><div class="screen">
+      <h3><span data-ko>병원 제출용 요약</span><span data-en>Vet visit summary</span></h3>
+      <div class="sub"><span data-ko>나비 · 14살 고양이 · 최근 14일</span><span data-en>Nabi · cat, 14 y · last 14 days</span></div>
+      <div id="rows"></div>
+      <div class="flag"><span data-ko>12/9 구토 2회, 12/11 밥 거부 1회 기록됨</span><span data-en>Logged: vomited twice on Dec 9, refused food once on Dec 11</span></div>
+      <div class="food"><span data-ko>먹은 것: 처방식 K사 신장 케어 습식, 간식 1종 (라벨 사진으로 기록)</span><span data-en>Fed: renal care wet food, 1 treat (saved from label photos)</span></div>
+    </div></div>
+    <p class="sample"><span data-ko>예시 화면이며 데이터는 가상입니다</span><span data-en>Sample screen with made-up data</span></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2><span data-ko>진료실에서 이런 적 있으셨죠</span><span data-en>Sound familiar at the vet?</span></h2>
+  <div class="pains">
+    <p><b><span data-ko>"사료 뭐 먹였어요?"</span><span data-en>"What food is he on?"</span></b><span data-ko>바꿔 본 사료와 간식이 너무 많아서 이름도 성분도 기억이 안 나요.</span><span data-en>You've switched foods and treats so often that you can't recall names or ingredients.</span></p>
+    <p><b><span data-ko>메모장, 엑셀, 달력</span><span data-en>Notes, sheets, paper</span></b><span data-ko>기록이 여기저기 흩어져 있고, 항목이 많아지면 결국 안 쓰게 돼요.</span><span data-en>Records end up scattered, and long forms get abandoned.</span></p>
+    <p><b><span data-ko>"평소보다 덜 먹는 것 같아요"</span><span data-en>"I think she eats less?"</span></b><span data-ko>느낌 말고 지난 2주와 비교한 숫자로 말하고 싶어요.</span><span data-en>You want numbers compared with the last two weeks, not a feeling.</span></p>
+  </div>
+</div></section>
+
+<section class="band how"><div class="wrap">
+  <h2><span data-ko>이렇게 써요</span><span data-en>How it works</span></h2>
+  <div class="steps">
+    <div><b><span data-ko>질환 고르기</span><span data-en>Pick the condition</span></b><p><span data-ko>신장병이면 물·소변·체중·수액처럼, 필요한 2~4개 항목만 보여줘요.</span><span data-en>Kidney disease shows water, urine, weight and fluids. Only the 2 to 4 things that matter.</span></p></div>
+    <div><b><span data-ko>탭 몇 번으로 기록</span><span data-en>Log in a few taps</span></b><p><span data-ko>투약 시간 알림과 함께 하루 30초면 끝나요. 가족과 같이 기록할 수 있어요.</span><span data-en>About 30 seconds a day, with medication reminders. Share logging with family.</span></p></div>
+    <div><b><span data-ko>사료 라벨 찍기</span><span data-en>Snap the food label</span></b><p><span data-ko>포장지를 찍으면 제품명과 성분을 읽어 저장해요. 틀린 글자는 직접 고칠 수 있어요.</span><span data-en>Photograph the bag and the name and ingredients are saved. Fix any text by hand.</span></p></div>
+    <div><b><span data-ko>병원에서 보여주기</span><span data-en>Show your vet</span></b><p><span data-ko>기간을 고르면 숫자 비교와 먹은 것 목록이 한 장으로 정리돼요.</span><span data-en>Pick a period and get one page with trends and a full food history.</span></p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap safe">
+  <div>
+    <h2><span data-ko>진단은 수의사가, 기록은 케어노트가</span><span data-en>Your vet diagnoses. CareNote keeps the record.</span></h2>
+    <p><span data-ko>케어노트는 병명을 추측하거나 약을 권하지 않아요. 피를 토하거나 숨쉬기 힘들어하는 등 응급 신호를 기록하면, 바로 가까운 동물병원을 지도에 띄워 드려요.</span><span data-en>CareNote never guesses a diagnosis or suggests medication. If you log an emergency sign such as trouble breathing or vomiting blood, it shows the nearest vet clinics on a map right away.</span></p>
+  </div>
+  <div>
+    <h2><span data-ko>기록은 안전하게</span><span data-en>Your records stay safe</span></h2>
+    <ul>
+      <li><span data-ko>저장 데이터 암호화</span><span data-en>Encrypted storage</span></li>
+      <li><span data-ko>언제든 내보내기와 완전 삭제</span><span data-en>Export or delete everything at any time</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><span data-ko>케어노트(가칭) · 출시 준비 중</span><span data-en>CareNote (working name) · coming soon</span></footer>
+
+<script>
+{
+const rows=[
+  {ko:"물",en:"Water",v:"210ml",w:78,up:true},
+  {ko:"소변",en:"Urine",v:"5회/일",ve:"5x/day",w:70,up:true},
+  {ko:"식사량",en:"Food",v:"-15%",w:55,up:false},
+  {ko:"체중",en:"Weight",v:"3.6kg",w:62,up:false}
+];
+const r=document.getElementById('rows');
+r.innerHTML=rows.map(x=>`<div class="row"><span><span data-ko>${x.ko}</span><span data-en>${x.en}</span></span><span class="bar${x.up?' up':''}"><i style="width:${x.w}%"></i></span><span><span data-ko>${x.v}</span><span data-en>${x.ve||x.v}</span></span></div>`).join('');
+const set=l=>{document.documentElement.lang=l;document.getElementById('lang-ko').setAttribute('aria-pressed',l==='ko');document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');try{localStorage.setItem('cn-lang',l)}catch(e){}};
+document.getElementById('lang-ko').addEventListener('click',()=>set('ko'));
+document.getElementById('lang-en').addEventListener('click',()=>set('en'));
+let saved=null;try{saved=localStorage.getItem('cn-lang')}catch(e){}
+set(saved||((navigator.language||'ko').startsWith('ko')?'ko':'en'));
+}
+</script>
+</body>
+</html>
